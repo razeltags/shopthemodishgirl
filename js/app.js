@@ -23,9 +23,6 @@
     announcementText: document.getElementById("announcement-text"),
     heroVideo: document.getElementById("hero-video"),
     heroVideoToggle: document.getElementById("hero-video-toggle"),
-    statTotal: document.getElementById("stat-total"),
-    statAvailable: document.getElementById("stat-available"),
-    statEvents: document.getElementById("stat-events"),
     resultsCount: document.getElementById("results-count"),
     collectionPills: document.getElementById("collection-pills"),
     searchInput: document.getElementById("search-input"),
@@ -199,18 +196,6 @@
       }
     };
     imgEl.src = photo.primary;
-  }
-
-  function renderSummaryStats() {
-    const total = state.items.length;
-    const availableCount = state.items.filter(
-      (i) => i.statusInfo.key === "available" || i.statusInfo.key === "low"
-    ).length;
-    const activeEventsCount = state.events.filter((e) => e.isActive).length;
-
-    el.statTotal.textContent = String(total);
-    el.statAvailable.textContent = String(availableCount);
-    el.statEvents.textContent = String(activeEventsCount);
   }
 
   function renderAnnouncementBar() {
@@ -587,7 +572,6 @@
       state.items = rawInventory.map(normalizeInventoryRow);
       state.events = rawEvents.map(normalizeEventRow);
 
-      renderSummaryStats();
       renderAnnouncementBar();
       renderCollectionPills();
       renderCategoryOptions();
