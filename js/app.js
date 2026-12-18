@@ -553,13 +553,14 @@
 
     const msg = buildOrderMessage(item);
     el.modalOrderMessage.textContent = msg;
+    el.modalFbBtn.href = `${CFG.MESSENGER_URL}?text=${encodeURIComponent(msg)}`;
 
     if (item.statusInfo.key === "sold") {
-      el.modalIgBtn.textContent = "Ask for Similar Pieces on IG";
-      el.modalFbBtn.textContent = "Message on Facebook";
+      el.modalFbBtn.textContent = "Ask for Similar Pieces on Messenger";
+      el.modalIgBtn.textContent = "Ask on Instagram";
     } else {
+      el.modalFbBtn.textContent = "Message on Messenger";
       el.modalIgBtn.textContent = "Copy & Open Instagram";
-      el.modalFbBtn.textContent = "Copy & Message on Facebook";
     }
 
     el.modal.hidden = false;
@@ -616,7 +617,7 @@
     el.footerIgLink.href = CFG.INSTAGRAM_URL;
     el.footerFbLink.href = CFG.FACEBOOK_URL;
     el.modalIgBtn.href = CFG.INSTAGRAM_DM_URL;
-    el.modalFbBtn.href = CFG.FACEBOOK_URL;
+    el.modalFbBtn.href = CFG.MESSENGER_URL;
 
     el.searchInput.addEventListener("input", (e) => {
       state.searchQuery = e.target.value;
@@ -689,8 +690,8 @@
       const copied = copyTextImmediate(msg);
       showToast(
         copied
-          ? "Message copied! Opening The Modish Express on Facebook."
-          : "Opening Facebook—mention item ID to reserve."
+          ? "Opening Messenger—message also copied!"
+          : "Opening Messenger—mention item ID to reserve."
       );
     });
 

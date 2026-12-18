@@ -10,6 +10,7 @@ window.TMG_CONFIG = {
   INSTAGRAM_HANDLE: "shopthemodishgirl",
   INSTAGRAM_DM_URL: "https://www.instagram.com/shopthemodishgirl/",
   INSTAGRAM_URL: "https://www.instagram.com/shopthemodishgirl/",
-  FACEBOOK_URL: "https://www.facebook.com/search/top?q=the%20modish%20express",
+  FACEBOOK_URL: "https://www.facebook.com/themodishexpress",
+  MESSENGER_URL: "https://m.me/themodishexpress",
   CURRENCY_SYMBOL: "₱",
 };
