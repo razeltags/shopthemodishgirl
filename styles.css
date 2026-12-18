@@ -1136,6 +1136,13 @@ a {
   gap: 8px;
 }
 
+.modal-action-hint {
+  margin: 2px 0 0;
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  text-align: center;
+}
+
 /* Toast */
 .toast {
   position: fixed;

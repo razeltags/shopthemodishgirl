@@ -140,6 +140,32 @@
     }, 3200);
   }
 
+  function copyTextImmediate(text) {
+    let copied = false;
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).catch(() => {});
+      copied = true;
+    }
+
+    if (!copied) {
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.setAttribute("readonly", "");
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        copied = document.execCommand("copy");
+      } catch (_) {
+        copied = false;
+      }
+      document.body.removeChild(textarea);
+    }
+
+    return copied;
+  }
+
   async function copyText(text) {
     if (navigator.clipboard && window.isSecureContext) {
       try {
@@ -532,7 +558,7 @@
       el.modalIgBtn.textContent = "Ask for Similar Pieces on IG";
       el.modalFbBtn.textContent = "Message on Facebook";
     } else {
-      el.modalIgBtn.textContent = "Copy & Open IG DM";
+      el.modalIgBtn.textContent = "Copy & Open Instagram";
       el.modalFbBtn.textContent = "Copy & Message on Facebook";
     }
 
@@ -589,6 +615,8 @@
     el.headerIgBtn.href = CFG.INSTAGRAM_URL;
     el.footerIgLink.href = CFG.INSTAGRAM_URL;
     el.footerFbLink.href = CFG.FACEBOOK_URL;
+    el.modalIgBtn.href = CFG.INSTAGRAM_DM_URL;
+    el.modalFbBtn.href = CFG.FACEBOOK_URL;
 
     el.searchInput.addEventListener("input", (e) => {
       state.searchQuery = e.target.value;
@@ -644,28 +672,26 @@
       }
     });
 
-    el.modalIgBtn.addEventListener("click", async () => {
+    el.modalIgBtn.addEventListener("click", () => {
       if (!state.selectedItem) return;
       const msg = buildOrderMessage(state.selectedItem);
-      const copied = await copyText(msg);
+      const copied = copyTextImmediate(msg);
       showToast(
         copied
-          ? "Message copied! Paste & send in IG DM."
-          : "Opening IG DM—mention item ID to reserve."
+          ? "Copied! Tap Message & paste in IG."
+          : "Opening @shopthemodishgirl—mention item ID to reserve."
       );
-      window.open(CFG.INSTAGRAM_DM_URL, "_blank", "noopener,noreferrer");
     });
 
-    el.modalFbBtn.addEventListener("click", async () => {
+    el.modalFbBtn.addEventListener("click", () => {
       if (!state.selectedItem) return;
       const msg = buildOrderMessage(state.selectedItem);
-      const copied = await copyText(msg);
+      const copied = copyTextImmediate(msg);
       showToast(
         copied
           ? "Message copied! Opening The Modish Express on Facebook."
           : "Opening Facebook—mention item ID to reserve."
       );
-      window.open(CFG.FACEBOOK_URL, "_blank", "noopener,noreferrer");
     });
 
     el.modalCopyOnlyBtn.addEventListener("click", async () => {
