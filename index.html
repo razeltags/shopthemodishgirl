@@ -73,6 +73,22 @@
   <main>
     <!-- Compact Boutique Hero -->
     <section class="hero">
+      <div class="hero-video-bg" aria-hidden="true">
+        <video
+          id="hero-video"
+          class="hero-video"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="metadata"
+          poster="assets/hero-poster.jpg"
+        >
+          <source src="assets/hero-film.mp4" type="video/mp4" />
+        </video>
+        <div class="hero-scrim"></div>
+      </div>
+
       <div class="container hero-inner">
         <div class="hero-copy">
           <div class="hero-pill">
@@ -115,6 +131,15 @@
           </p>
         </aside>
       </div>
+
+      <button
+        id="hero-video-toggle"
+        type="button"
+        class="hero-video-toggle"
+        aria-label="Pause background film"
+      >
+        Pause film
+      </button>
     </section>
 
     <!-- Catalog Section -->

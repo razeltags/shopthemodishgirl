@@ -21,6 +21,8 @@
   // DOM References
   const el = {
     announcementText: document.getElementById("announcement-text"),
+    heroVideo: document.getElementById("hero-video"),
+    heroVideoToggle: document.getElementById("hero-video-toggle"),
     statTotal: document.getElementById("stat-total"),
     statAvailable: document.getElementById("stat-available"),
     statEvents: document.getElementById("stat-events"),
@@ -688,6 +690,35 @@
       const copied = await copyText(msg);
       showToast(copied ? "Order message copied to clipboard!" : "Select and copy the text above.");
     });
+
+    if (el.heroVideo && el.heroVideoToggle) {
+      el.heroVideo.muted = true;
+      const prefersReducedMotion =
+        window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      const syncVideoButton = (isPaused) => {
+        el.heroVideoToggle.textContent = isPaused ? "Play film" : "Pause film";
+        el.heroVideoToggle.setAttribute(
+          "aria-label",
+          isPaused ? "Play background film" : "Pause background film"
+        );
+      };
+
+      if (prefersReducedMotion) {
+        el.heroVideo.pause();
+        syncVideoButton(true);
+      }
+
+      el.heroVideoToggle.addEventListener("click", () => {
+        if (el.heroVideo.paused) {
+          el.heroVideo.play().catch(() => {});
+          syncVideoButton(false);
+        } else {
+          el.heroVideo.pause();
+          syncVideoButton(true);
+        }
+      });
+    }
   }
 
   bindEvents();
